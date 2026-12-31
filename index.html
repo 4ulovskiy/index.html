@@ -9,6 +9,41 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Дашборд" />
   <meta name="theme-color" content="#0b0f17" />
+    .neon-sign {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      box-shadow:
+        0 0 8px rgba(56, 189, 248, 0.55),
+        0 0 20px rgba(56, 189, 248, 0.25),
+        inset 0 0 8px rgba(56, 189, 248, 0.2);
+      text-shadow:
+        0 0 6px rgba(56, 189, 248, 0.9),
+        0 0 14px rgba(56, 189, 248, 0.5);
+    }
+
+    .neon-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8, 0 0 14px #38bdf8;
+      animation: neon-pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes neon-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
 
   <style>
     :root {
@@ -409,6 +444,10 @@
         <div class="time" id="clock">00:00:00</div>
         <div class="date" id="date">Завантаження...</div>
       </div>
+        <div class="neon-sign">
+          <span class="neon-dot"></span>
+          <span>Chulovskyi_Hub</span>
+        </div>
 
       <div class="weather-block">
         <div class="weather-temp" id="w-temp">--°C</div>
