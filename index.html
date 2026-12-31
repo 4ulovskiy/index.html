@@ -95,7 +95,7 @@
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: 0.95fr 1.35fr;
+      grid-template-columns: 0.92fr 1.38fr;
       grid-template-rows: auto 1fr auto auto;
       gap: 12px;
       height: 100vh;
@@ -250,11 +250,11 @@
       border: 0;
     }
 
-    /* БЕНТО-СІТКА ВІДЖЕТІВ ЗАМІСТЬ НОВИН */
+    /* БЕНТО-СІТКА ВІДЖЕТІВ */
     .bento-wrap {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 0.9fr 1fr 1.05fr;
+      grid-template-columns: 1fr 1fr 0.72fr;
+      grid-template-rows: 0.82fr 1.05fr 1.15fr;
       gap: 10px;
       height: 100%;
       overflow: hidden;
@@ -268,6 +268,7 @@
       justify-content: space-between;
       border: 1px solid;
       overflow: hidden;
+      position: relative;
     }
 
     .mini-label {
@@ -275,34 +276,36 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
-    /* 1. ПОВІТРЯ (Смарагдовий) */
+    /* 1. ПОВІТРЯ */
     .w-air {
+      grid-column: 1 / 2;
       background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), rgba(15, 23, 38, 0.92));
       border-color: rgba(16, 185, 129, 0.45);
       color: #d1fae5;
     }
     .aqi-val {
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 800;
       line-height: 1;
       color: #34d399;
     }
     .aqi-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #a7f3d0;
     }
 
-    /* 2. СВЯТА (Золотий/бурштиновий) */
+    /* 2. СВЯТА */
     .w-holiday {
+      grid-column: 2 / 4;
       background: linear-gradient(145deg, rgba(245, 158, 11, 0.2), rgba(15, 23, 38, 0.92));
       border-color: rgba(245, 158, 11, 0.45);
       color: #fef3c7;
     }
     .hol-name {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       color: #fcd34d;
       line-height: 1.2;
@@ -312,40 +315,68 @@
       color: #fde68a;
     }
 
-    /* 3. ДЖАЗ РАДІО (Фіолетовий) */
+    /* 3. УКРАЇНСЬКЕ РАДІО (ШИРОКЕ, З ОБКЛАДИНКОЮ) */
     .w-radio {
-      grid-column: 1 / 2;
-      background: linear-gradient(145deg, rgba(139, 92, 246, 0.22), rgba(15, 23, 38, 0.94));
+      grid-column: 1 / 3;
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.22), rgba(15, 23, 38, 0.95));
       border-color: rgba(139, 92, 246, 0.5);
       color: #ede9fe;
     }
-    .radio-row {
+    .radio-main {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       margin: 4px 0;
     }
+    .station-cover {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.05;
+      color: #fff;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .station-cover.playing {
+      transform: scale(1.04);
+      box-shadow: 0 0 16px rgba(167, 139, 250, 0.6);
+    }
+    .radio-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .station-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .station-sub {
+      font-size: 12px;
+      color: #c4b5fd;
+    }
     .play-btn {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 0;
       background: #8b5cf6;
       color: #fff;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
-    }
-    .station-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: #ddd6fe;
-    }
-    .station-sub {
-      font-size: 11px;
-      color: #c4b5fd;
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.5);
     }
     .mini-btns {
       display: flex;
@@ -364,35 +395,58 @@
     }
     .chip-btn.active {
       background: #8b5cf6;
-      border-color: #a78bfa;
+      border-color: #c4b5fd;
     }
 
-    /* 4. ТАЙМЕР (Блакитний) */
+    /* 4. КОМПАКТНИЙ КВАДРАТНИЙ ТАЙМЕР */
     .w-timer {
-      grid-column: 2 / 3;
+      grid-column: 3 / 4;
       background: linear-gradient(145deg, rgba(14, 165, 233, 0.22), rgba(15, 23, 38, 0.94));
       border-color: rgba(14, 165, 233, 0.5);
       color: #e0f2fe;
+      align-items: center;
+      text-align: center;
+      padding: 10px 8px;
     }
     .timer-display {
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: #38bdf8;
-      line-height: 1.1;
+      line-height: 1;
+      margin: 2px 0;
     }
     .timer-row {
       display: flex;
-      gap: 5px;
+      gap: 4px;
+      justify-content: center;
       flex-wrap: wrap;
     }
+    .timer-row .chip-btn {
+      padding: 3px 6px;
+      font-size: 10.5px;
+    }
 
-    /* 5. РЕЦЕПТ (Кораловий/Помаранчевий — на всю ширину) */
+    /* 5. РЕЦЕПТИ СТРАВ З ФОТО НА ФОНІ */
     .w-recipe {
-      grid-column: 1 / 3;
-      background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(225, 29, 72, 0.14), rgba(15, 23, 38, 0.95));
-      border-color: rgba(249, 115, 22, 0.5);
-      color: #ffedd5;
+      grid-column: 1 / 4;
+      background-color: #1a1f2e;
+      background-size: cover;
+      background-position: center;
+      border-color: rgba(249, 115, 22, 0.55);
+      color: #fff;
+      transition: background-image 0.3s ease;
+    }
+    .w-recipe::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(10, 14, 24, 0.92) 0%, rgba(10, 14, 24, 0.72) 55%, rgba(10, 14, 24, 0.45) 100%);
+      z-index: 0;
+    }
+    .w-recipe > * {
+      position: relative;
+      z-index: 1;
     }
     .recipe-head {
       display: flex;
@@ -401,19 +455,22 @@
       gap: 8px;
     }
     .recipe-title {
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 800;
       color: #fdba74;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
     }
     .recipe-text {
       font-size: 12.5px;
       line-height: 1.35;
-      color: #fed7aa;
+      color: #f3f4f6;
+      max-width: 82%;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.85);
     }
     .recipe-meta {
       font-size: 11px;
-      color: #fdba74;
-      opacity: 0.9;
+      font-weight: 600;
+      color: #fed7aa;
     }
 
     /* БЛОК СВІТЛА */
@@ -537,7 +594,16 @@
       .time { font-size: 40px; }
       .weather-block { width: 100%; justify-content: space-between; text-align: left; border-top: 1px solid var(--card-border); padding-top: 8px; }
       .map-frame-wrap { height: 260px; }
-      .bento-wrap { grid-template-rows: auto auto auto; }
+      .bento-wrap {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto auto;
+      }
+      .w-air { grid-column: 1 / 2; }
+      .w-holiday { grid-column: 2 / 3; }
+      .w-radio { grid-column: 1 / 3; }
+      .w-timer { grid-column: 1 / 3; }
+      .w-recipe { grid-column: 1 / 3; min-height: 135px; }
+      .recipe-text { max-width: 100%; }
       .timeline-hours { grid-template-columns: repeat(8, 1fr); gap: 5px; }
     }
   </style>
@@ -584,7 +650,7 @@
     <div class="bento-wrap">
       <!-- 1. СТАН ПОВІТРЯ В КИЄВІ -->
       <div class="mini-widget w-air">
-        <span class="mini-label">🌿 Повітря · Київ</span>
+        <span class="mini-label">🌿 Повітря</span>
         <div>
           <div class="aqi-val" id="aqi-val">--</div>
           <div class="aqi-sub" id="aqi-desc">Завантаження...</div>
@@ -599,25 +665,28 @@
         <div class="hol-days" id="hol-days">--</div>
       </div>
 
-      <!-- 3. ДЖАЗ РАДІО ПЛЕЄР -->
+      <!-- 3. УКРАЇНСЬКЕ РАДІО З ОБКЛАДИНКОЮ -->
       <div class="mini-widget w-radio">
-        <span class="mini-label">🎷 Jazz Radio</span>
-        <div class="radio-row">
-          <button class="play-btn" id="play-btn" onclick="toggleRadio()">▶</button>
-          <div>
-            <div class="station-name" id="station-name">Groove Jazz</div>
+        <span class="mini-label">📻 Українське Радіо</span>
+        <div class="radio-main">
+          <div class="station-cover" id="station-cover">RELAX</div>
+          <div class="radio-info">
+            <div class="station-name" id="station-name">Radio Relax</div>
             <div class="station-sub" id="radio-status">Пауза</div>
           </div>
+          <button class="play-btn" id="play-btn" onclick="toggleRadio()">▶</button>
         </div>
         <div class="mini-btns">
-          <button class="chip-btn active" data-st="0" onclick="selectStation(0)">Groove</button>
-          <button class="chip-btn" data-st="1" onclick="selectStation(1)">Smooth</button>
-          <button class="chip-btn" data-st="2" onclick="selectStation(2)">Lush</button>
+          <button class="chip-btn active" data-st="0" onclick="selectStation(0)">Relax</button>
+          <button class="chip-btn" data-st="1" onclick="selectStation(1)">Kiss FM</button>
+          <button class="chip-btn" data-st="2" onclick="selectStation(2)">ROKS</button>
+          <button class="chip-btn" data-st="3" onclick="selectStation(3)">Хіт FM</button>
+          <button class="chip-btn" data-st="4" onclick="selectStation(4)">Країна</button>
         </div>
-        <audio id="radio-audio" preload="none"></audio>
+        <audio id="radio-audio" preload="none" playsinline></audio>
       </div>
 
-      <!-- 4. ТАЙМЕР -->
+      <!-- 4. КОМПАКТНИЙ КВАДРАТНИЙ ТАЙМЕР -->
       <div class="mini-widget w-timer">
         <span class="mini-label">⏱ Таймер</span>
         <div class="timer-display" id="timer-display">05:00</div>
@@ -627,13 +696,13 @@
           <button class="chip-btn" onclick="setTimer(25)">25м</button>
         </div>
         <div class="timer-row">
-          <button class="chip-btn" id="timer-start-btn" onclick="toggleTimer()">Старт</button>
-          <button class="chip-btn" onclick="resetTimer()">Скинути</button>
+          <button class="chip-btn" id="timer-start-btn" onclick="toggleTimer()">▶</button>
+          <button class="chip-btn" onclick="resetTimer()">↻</button>
         </div>
       </div>
 
-      <!-- 5. РЕЦЕПТИ СТРАВ -->
-      <div class="mini-widget w-recipe">
+      <!-- 5. РЕЦЕПТИ СТРАВ З ФОТО -->
+      <div class="mini-widget w-recipe" id="recipe-widget">
         <div class="recipe-head">
           <span class="mini-label">🍳 Ідея на кухню</span>
           <button class="chip-btn" onclick="nextRecipe()">Інший ↻</button>
@@ -740,7 +809,7 @@
     loadWeather();
     setInterval(loadWeather, 15 * 60 * 1000);
 
-    // 3. СТАН ПОВІТРЯ В КИЄВІ (Open-Meteo Air Quality)
+    // 3. СТАН ПОВІТРЯ В КИЄВІ
     async function loadAirQuality() {
       try {
         const res = await fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=50.45&longitude=30.52&current=european_aqi,pm2_5');
@@ -748,8 +817,8 @@
         const aqi = Math.round(data.current.european_aqi);
         const pm25 = data.current.pm2_5.toFixed(1);
         document.getElementById('aqi-val').textContent = `AQI ${aqi}`;
-        document.getElementById('pm25').textContent = `PM2.5: ${pm25} µg/m³`;
-        let desc = 'Добре повітря';
+        document.getElementById('pm25').textContent = `PM2.5: ${pm25}`;
+        let desc = 'Добре';
         if (aqi > 20) desc = 'Нормальне';
         if (aqi > 40) desc = 'Помірне';
         if (aqi > 60) desc = 'Погане';
@@ -798,44 +867,104 @@
     }
     updateHoliday();
 
-    // 5. ДЖАЗ РАДІО (SomaFM — надійні безкоштовні потоки)
+    // 5. УКРАЇНСЬКЕ РАДІО З ЛОГОТИПАМИ-ОБКЛАДИНКАМИ
     const stations = [
-      { name: 'Groove Jazz', url: 'https://ice1.somafm.com/groovesalad-128-mp3' },
-      { name: 'Smooth Jazz', url: 'https://ice1.somafm.com/secretagent-128-mp3' },
-      { name: 'Lush Chill', url: 'https://ice1.somafm.com/lush-128-mp3' }
+      {
+        name: 'Radio Relax',
+        short: 'RELAX\nFM',
+        bg: 'linear-gradient(135deg, #0ea5e9, #1e3a8a)',
+        urls: ['https://online.radiorelax.ua/RadioRelax_HD', 'https://online.radiorelax.ua/RadioRelax']
+      },
+      {
+        name: 'Kiss FM Ukraine',
+        short: 'KISS\nFM',
+        bg: 'linear-gradient(135deg, #ec4899, #7e22ce)',
+        urls: ['https://online.kissfm.ua/KissFM_HD', 'https://online.kissfm.ua/KissFM']
+      },
+      {
+        name: 'Radio ROKS',
+        short: 'ROKS\n🇺🇦',
+        bg: 'linear-gradient(135deg, #ef4444, #111827)',
+        urls: ['https://online.radioroks.ua/RadioROKS_HD', 'https://online.radioroks.ua/RadioROKS']
+      },
+      {
+        name: 'Хіт FM',
+        short: 'ХІТ\nFM',
+        bg: 'linear-gradient(135deg, #f59e0b, #ea580c)',
+        urls: ['https://online.hitfm.ua/HitFM_HD', 'https://online.hitfm.ua/HitFM']
+      },
+      {
+        name: 'Країна ФМ',
+        short: 'КРАЇНА\nФМ',
+        bg: 'linear-gradient(135deg, #0057b7, #ffd700)',
+        urls: ['https://live.radio.krainafm.com.ua/krainafm']
+      }
     ];
+
     let currentStation = 0;
     let isPlaying = false;
     const audio = document.getElementById('radio-audio');
+    const coverEl = document.getElementById('station-cover');
+    const playBtn = document.getElementById('play-btn');
+    const radioStatus = document.getElementById('radio-status');
 
-    function selectStation(idx) {
-      currentStation = idx;
+    function applyStationUI(idx) {
+      const s = stations[idx];
       document.querySelectorAll('.chip-btn[data-st]').forEach(b => b.classList.toggle('active', Number(b.dataset.st) === idx));
-      document.getElementById('station-name').textContent = stations[idx].name;
-      audio.src = stations[idx].url;
-      if (isPlaying) audio.play().catch(() => {});
+      document.getElementById('station-name').textContent = s.name;
+      coverEl.innerHTML = s.short.replace('\n', '<br>');
+      coverEl.style.background = s.bg;
     }
-    function toggleRadio() {
-      const btn = document.getElementById('play-btn');
-      const st = document.getElementById('radio-status');
-      if (!isPlaying) {
-        if (!audio.src) audio.src = stations[currentStation].url;
-        audio.play().then(() => {
-          isPlaying = true;
-          btn.textContent = '⏸';
-          st.textContent = 'Грає...';
-        }).catch(() => {
-          st.textContent = 'Натисни ще раз';
-        });
-      } else {
-        audio.pause();
+    applyStationUI(0);
+
+    function playStream(urls, attempt = 0) {
+      if (attempt >= urls.length) {
+        radioStatus.textContent = 'Потік недоступний';
+        playBtn.textContent = '▶';
+        coverEl.classList.remove('playing');
         isPlaying = false;
-        btn.textContent = '▶';
-        st.textContent = 'Пауза';
+        return;
+      }
+      radioStatus.textContent = 'Підключення...';
+      audio.src = urls[attempt];
+      audio.load();
+      const promise = audio.play();
+      if (promise !== undefined) {
+        promise.then(() => {
+          isPlaying = true;
+          playBtn.textContent = '⏸';
+          radioStatus.textContent = 'В ефірі';
+          coverEl.classList.add('playing');
+        }).catch(() => {
+          playStream(urls, attempt + 1);
+        });
       }
     }
 
-    // 6. ТАЙМЕР
+    function selectStation(idx) {
+      currentStation = idx;
+      applyStationUI(idx);
+      if (isPlaying) {
+        playStream(stations[idx].urls, 0);
+      } else {
+        radioStatus.textContent = 'Готово до запуску';
+      }
+    }
+
+    function toggleRadio() {
+      if (!isPlaying) {
+        playStream(stations[currentStation].urls, 0);
+      } else {
+        audio.pause();
+        audio.removeAttribute('src');
+        isPlaying = false;
+        playBtn.textContent = '▶';
+        radioStatus.textContent = 'Пауза';
+        coverEl.classList.remove('playing');
+      }
+    }
+
+    // 6. КОМПАКТНИЙ ТАЙМЕР
     let timerSeconds = 300;
     let timerInterval = null;
     function renderTimer() {
@@ -846,7 +975,7 @@
     function setTimer(mins) {
       clearInterval(timerInterval);
       timerInterval = null;
-      document.getElementById('timer-start-btn').textContent = 'Старт';
+      document.getElementById('timer-start-btn').textContent = '▶';
       timerSeconds = mins * 60;
       renderTimer();
     }
@@ -855,9 +984,9 @@
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
-        btn.textContent = 'Старт';
+        btn.textContent = '▶';
       } else {
-        btn.textContent = 'Пауза';
+        btn.textContent = '⏸';
         timerInterval = setInterval(() => {
           if (timerSeconds > 0) {
             timerSeconds--;
@@ -865,7 +994,7 @@
           } else {
             clearInterval(timerInterval);
             timerInterval = null;
-            btn.textContent = 'Старт';
+            btn.textContent = '▶';
             document.getElementById('timer-display').textContent = 'ГОТОВО!';
           }
         }, 1000);
@@ -875,14 +1004,44 @@
       setTimer(5);
     }
 
-    // 7. РЕЦЕПТИ СТРАВ
+    // 7. РЕЦЕПТИ СТРАВ З ФОТО НА ФОНІ
     const recipes = [
-      { title: 'Паста Карбонара', text: 'Спагеті, бекон, жовтки, пармезан, чорний перець. Обсмаж бекон, змішай гарячу пасту з жовтками та сиром.', meta: '⏱ 15 хв · Італійська' },
-      { title: 'Сирники з медом', text: 'Кисломолочний сир, 1 яйце, 2 ст.л. борошна, дрібка солі та ваніль. Смаж по 3 хв з кожного боку до золотистості.', meta: '⏱ 20 хв · Сніданок' },
-      { title: 'Запечений лосось із лимоном', text: 'Філе лосося, оливкова олія, часник, сік лимона, розмарин. Запікай при 190°C близько 18 хвилин.', meta: '⏱ 25 хв · Вечеря' },
-      { title: 'Шакшука на сковороді', text: 'Томати у власному соку, болгарський перець, цибуля, часник, зіра, яйця зверху та свіжа зелень.', meta: '⏱ 20 хв · Сніданок' },
-      { title: 'Крем-суп із гарбуза', text: 'Запечений гарбуз, морква, цибуля, вершки та імбир. Перебий блендером і подавай із гарбузовим насінням.', meta: '⏱ 30 хв · Тепле' },
-      { title: 'Тости з авокадо та яйцем', text: 'Підсмажений хліб, розім’яте авокадо з лимоном, сіль, перець і яйце пашот або яєчня зверху.', meta: '⏱ 10 хв · Швидко' }
+      {
+        title: 'Паста Карбонара',
+        text: 'Спагеті, бекон, жовтки, пармезан, чорний перець. Обсмаж бекон, змішай гарячу пасту з жовтками та сиром.',
+        meta: '⏱ 15 хв · Італійська',
+        img: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        title: 'Сирники з медом',
+        text: 'Кисломолочний сир, 1 яйце, 2 ст.л. борошна, дрібка солі та ваніль. Смаж по 3 хв з кожного боку до золотистості.',
+        meta: '⏱ 20 хв · Сніданок',
+        img: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        title: 'Запечений лосось із лимоном',
+        text: 'Філе лосося, оливкова олія, часник, сік лимона, розмарин. Запікай при 190°C близько 18 хвилин.',
+        meta: '⏱ 25 хв · Вечеря',
+        img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        title: 'Шакшука на сковороді',
+        text: 'Томати у власному соку, болгарський перець, цибуля, часник, зіра, яйця зверху та свіжа зелень.',
+        meta: '⏱ 20 хв · Сніданок',
+        img: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        title: 'Крем-суп із гарбуза',
+        text: 'Запечений гарбуз, морква, цибуля, вершки та імбир. Перебий блендером і подавай із гарбузовим насінням.',
+        meta: '⏱ 30 хв · Тепле',
+        img: 'https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        title: 'Тости з авокадо та яйцем',
+        text: 'Підсмажений хліб, розім’яте авокадо з лимоном, сіль, перець і яйце пашот або яєчня зверху.',
+        meta: '⏱ 10 хв · Швидко',
+        img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=75'
+      }
     ];
     let recipeIdx = 0;
     function nextRecipe() {
@@ -891,6 +1050,7 @@
       document.getElementById('recipe-title').textContent = r.title;
       document.getElementById('recipe-text').textContent = r.text;
       document.getElementById('recipe-meta').textContent = r.meta;
+      document.getElementById('recipe-widget').style.backgroundImage = `url('${r.img}')`;
     }
     recipeIdx = Math.floor(Math.random() * recipes.length);
     nextRecipe();
