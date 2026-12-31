@@ -253,8 +253,8 @@
     /* БЕНТО-СІТКА ВІДЖЕТІВ */
     .bento-wrap {
       display: grid;
-      grid-template-columns: 1fr 1fr 0.72fr;
-      grid-template-rows: 0.82fr 1.05fr 1.15fr;
+      grid-template-columns: 0.9fr 1.15fr 0.9fr;
+      grid-template-rows: 0.85fr 1.05fr 1.15fr;
       gap: 10px;
       height: 100%;
       overflow: hidden;
@@ -276,7 +276,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     /* 1. ПОВІТРЯ */
@@ -297,30 +297,104 @@
       color: #a7f3d0;
     }
 
-    /* 2. СВЯТА */
+    /* 2. НАЙБЛИЖЧЕ СВЯТО З ФОНОМ КАЛЕНДАРЯ */
     .w-holiday {
       grid-column: 2 / 4;
-      background: linear-gradient(145deg, rgba(245, 158, 11, 0.2), rgba(15, 23, 38, 0.92));
-      border-color: rgba(245, 158, 11, 0.45);
+      background-color: #1c1917;
+      background-image: url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=70');
+      background-size: cover;
+      background-position: center;
+      border-color: rgba(245, 158, 11, 0.55);
       color: #fef3c7;
+    }
+    .w-holiday::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, rgba(20, 16, 10, 0.9) 0%, rgba(28, 20, 12, 0.72) 60%, rgba(20, 16, 10, 0.55) 100%);
+      z-index: 0;
+    }
+    .w-holiday > * {
+      position: relative;
+      z-index: 1;
+    }
+    .holiday-body {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 2px;
+    }
+    .flip-cal {
+      width: 52px;
+      height: 54px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fffbeb;
+      color: #1f2937;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      transform-origin: top center;
+      animation: page-flutter 4.5s ease-in-out infinite;
+    }
+    @keyframes page-flutter {
+      0%, 82%, 100% { transform: perspective(260px) rotateX(0deg); }
+      90% { transform: perspective(260px) rotateX(-16deg); }
+    }
+    .flip-cal-top {
+      background: #d97706;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 0;
+      letter-spacing: 0.6px;
+    }
+    .flip-cal-day {
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.45;
+      color: #111827;
+    }
+    .hol-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
     .hol-name {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       color: #fcd34d;
       line-height: 1.2;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.75);
     }
     .hol-days {
       font-size: 12px;
       color: #fde68a;
     }
 
-    /* 3. УКРАЇНСЬКЕ РАДІО (ШИРОКЕ, З ОБКЛАДИНКОЮ) */
+    /* 3. УКРАЇНСЬКЕ РАДІО З ЛОГОТИПОМ НА ЗАДНЬОМУ ФОНІ */
     .w-radio {
       grid-column: 1 / 3;
-      background: linear-gradient(145deg, rgba(139, 92, 246, 0.22), rgba(15, 23, 38, 0.95));
-      border-color: rgba(139, 92, 246, 0.5);
+      background-color: #161029;
+      background-size: cover;
+      background-position: center;
+      border-color: rgba(139, 92, 246, 0.55);
       color: #ede9fe;
+      transition: background-image 0.3s ease;
+    }
+    .w-radio::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, rgba(17, 12, 34, 0.88) 0%, rgba(17, 12, 34, 0.68) 60%, rgba(17, 12, 34, 0.78) 100%);
+      z-index: 0;
+    }
+    .w-radio > * {
+      position: relative;
+      z-index: 1;
     }
     .radio-main {
       display: flex;
@@ -328,55 +402,36 @@
       gap: 12px;
       margin: 4px 0;
     }
-    .station-cover {
-      width: 58px;
-      height: 58px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 14px;
-      text-align: center;
-      line-height: 1.05;
-      color: #fff;
-      flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.28);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
-      transition: background 0.25s ease, transform 0.2s ease;
-    }
-    .station-cover.playing {
-      transform: scale(1.04);
-      box-shadow: 0 0 16px rgba(167, 139, 250, 0.6);
-    }
     .radio-info {
       flex: 1;
       min-width: 0;
     }
     .station-name {
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 800;
       color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.85);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .station-sub {
       font-size: 12px;
-      color: #c4b5fd;
+      color: #ddd6fe;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
     }
     .play-btn {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      border: 0;
-      background: #8b5cf6;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(139, 92, 246, 0.92);
       color: #fff;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 0 14px rgba(139, 92, 246, 0.5);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.55);
     }
     .mini-btns {
       display: flex;
@@ -388,32 +443,35 @@
       font-weight: 600;
       padding: 4px 8px;
       border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(15, 23, 42, 0.6);
       color: #fff;
       cursor: pointer;
+      backdrop-filter: blur(4px);
     }
     .chip-btn.active {
       background: #8b5cf6;
       border-color: #c4b5fd;
     }
 
-    /* 4. КОМПАКТНИЙ КВАДРАТНИЙ ТАЙМЕР */
+    /* 4. КВАДРАТНИЙ ТАЙМЕР ІЗ ВЕЛИКИМ ЦИФЕРБЛАТОМ */
     .w-timer {
       grid-column: 3 / 4;
-      background: linear-gradient(145deg, rgba(14, 165, 233, 0.22), rgba(15, 23, 38, 0.94));
-      border-color: rgba(14, 165, 233, 0.5);
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.22), rgba(15, 23, 38, 0.95));
+      border-color: rgba(14, 165, 233, 0.55);
       color: #e0f2fe;
       align-items: center;
       text-align: center;
       padding: 10px 8px;
     }
     .timer-display {
-      font-size: 24px;
+      font-size: 36px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.5px;
       color: #38bdf8;
-      line-height: 1;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+      line-height: 1.05;
       margin: 2px 0;
     }
     .timer-row {
@@ -423,8 +481,8 @@
       flex-wrap: wrap;
     }
     .timer-row .chip-btn {
-      padding: 3px 6px;
-      font-size: 10.5px;
+      padding: 4px 7px;
+      font-size: 11px;
     }
 
     /* 5. РЕЦЕПТИ СТРАВ З ФОТО НА ФОНІ */
@@ -602,6 +660,7 @@
       .w-holiday { grid-column: 2 / 3; }
       .w-radio { grid-column: 1 / 3; }
       .w-timer { grid-column: 1 / 3; }
+      .timer-display { font-size: 42px; }
       .w-recipe { grid-column: 1 / 3; min-height: 135px; }
       .recipe-text { max-width: 100%; }
       .timeline-hours { grid-template-columns: repeat(8, 1fr); gap: 5px; }
@@ -658,18 +717,25 @@
         <div class="aqi-sub" id="pm25">PM2.5: --</div>
       </div>
 
-      <!-- 2. НАЙБЛИЖЧІ СВЯТА -->
+      <!-- 2. НАЙБЛИЖЧІ СВЯТА (З ФОНОМ КАЛЕНДАРЯ) -->
       <div class="mini-widget w-holiday">
         <span class="mini-label">🎉 Найближче свято</span>
-        <div class="hol-name" id="hol-name">--</div>
-        <div class="hol-days" id="hol-days">--</div>
+        <div class="holiday-body">
+          <div class="flip-cal">
+            <div class="flip-cal-top" id="hol-month">--</div>
+            <div class="flip-cal-day" id="hol-day">--</div>
+          </div>
+          <div class="hol-info">
+            <div class="hol-name" id="hol-name">--</div>
+            <div class="hol-days" id="hol-days">--</div>
+          </div>
+        </div>
       </div>
 
-      <!-- 3. УКРАЇНСЬКЕ РАДІО З ОБКЛАДИНКОЮ -->
-      <div class="mini-widget w-radio">
+      <!-- 3. УКРАЇНСЬКЕ РАДІО З ЛОГОТИПОМ НА ФОНІ -->
+      <div class="mini-widget w-radio" id="radio-widget">
         <span class="mini-label">📻 Українське Радіо</span>
         <div class="radio-main">
-          <div class="station-cover" id="station-cover">RELAX</div>
           <div class="radio-info">
             <div class="station-name" id="station-name">Radio Relax</div>
             <div class="station-sub" id="radio-status">Пауза</div>
@@ -686,7 +752,7 @@
         <audio id="radio-audio" preload="none" playsinline></audio>
       </div>
 
-      <!-- 4. КОМПАКТНИЙ КВАДРАТНИЙ ТАЙМЕР -->
+      <!-- 4. ТАЙМЕР ІЗ ВЕЛИКИМ ЦИФЕРБЛАТОМ -->
       <div class="mini-widget w-timer">
         <span class="mini-label">⏱ Таймер</span>
         <div class="timer-display" id="timer-display">05:00</div>
@@ -831,7 +897,8 @@
     loadAirQuality();
     setInterval(loadAirQuality, 15 * 60 * 1000);
 
-    // 4. НАЙБЛИЖЧІ СВЯТА
+    // 4. НАЙБЛИЖЧІ СВЯТА (З ВІДРИВНИМ КАЛЕНДАРЕМ)
+    const monthsShort = ['СІЧ', 'ЛЮТ', 'БЕР', 'КВІ', 'ТРА', 'ЧЕР', 'ЛИП', 'СЕР', 'ВЕР', 'ЖОВ', 'ЛИС', 'ГРУ'];
     const holidays = [
       { m: 1, d: 1, name: 'Новий рік 🎄' },
       { m: 1, d: 6, name: 'Водохреща' },
@@ -861,42 +928,44 @@
           next = { ...h, date: dt, diff };
         }
       });
+      document.getElementById('hol-month').textContent = monthsShort[next.date.getMonth()];
+      document.getElementById('hol-day').textContent = next.date.getDate();
       document.getElementById('hol-name').textContent = next.name;
       const dateStr = next.date.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
       document.getElementById('hol-days').textContent = next.diff === 0 ? `Сьогодні! (${dateStr})` : `Через ${next.diff} дн. · ${dateStr}`;
     }
     updateHoliday();
 
-    // 5. УКРАЇНСЬКЕ РАДІО З ЛОГОТИПАМИ-ОБКЛАДИНКАМИ
+    // 5. УКРАЇНСЬКЕ РАДІО ЗІ СПРАВЖНІМ ЛОГОТИПОМ НА ЗАДНЬОМУ ФОНІ
     const stations = [
       {
         name: 'Radio Relax',
-        short: 'RELAX\nFM',
-        bg: 'linear-gradient(135deg, #0ea5e9, #1e3a8a)',
+        logo: 'https://www.radiorelax.ua/static/img/og-image.jpg',
+        fallbackBg: 'linear-gradient(135deg, #0ea5e9, #1e3a8a)',
         urls: ['https://online.radiorelax.ua/RadioRelax_HD', 'https://online.radiorelax.ua/RadioRelax']
       },
       {
         name: 'Kiss FM Ukraine',
-        short: 'KISS\nFM',
-        bg: 'linear-gradient(135deg, #ec4899, #7e22ce)',
+        logo: 'https://www.kissfm.ua/static/img/og-image.jpg',
+        fallbackBg: 'linear-gradient(135deg, #ec4899, #7e22ce)',
         urls: ['https://online.kissfm.ua/KissFM_HD', 'https://online.kissfm.ua/KissFM']
       },
       {
         name: 'Radio ROKS',
-        short: 'ROKS\n🇺🇦',
-        bg: 'linear-gradient(135deg, #ef4444, #111827)',
+        logo: 'https://www.radioroks.ua/static/img/og-image.jpg',
+        fallbackBg: 'linear-gradient(135deg, #ef4444, #111827)',
         urls: ['https://online.radioroks.ua/RadioROKS_HD', 'https://online.radioroks.ua/RadioROKS']
       },
       {
         name: 'Хіт FM',
-        short: 'ХІТ\nFM',
-        bg: 'linear-gradient(135deg, #f59e0b, #ea580c)',
+        logo: 'https://www.hitfm.ua/static/img/og-image.jpg',
+        fallbackBg: 'linear-gradient(135deg, #f59e0b, #ea580c)',
         urls: ['https://online.hitfm.ua/HitFM_HD', 'https://online.hitfm.ua/HitFM']
       },
       {
         name: 'Країна ФМ',
-        short: 'КРАЇНА\nФМ',
-        bg: 'linear-gradient(135deg, #0057b7, #ffd700)',
+        logo: 'https://krainafm.com.ua/assets/img/logo-share.png',
+        fallbackBg: 'linear-gradient(135deg, #0057b7, #ffd700)',
         urls: ['https://live.radio.krainafm.com.ua/krainafm']
       }
     ];
@@ -904,7 +973,7 @@
     let currentStation = 0;
     let isPlaying = false;
     const audio = document.getElementById('radio-audio');
-    const coverEl = document.getElementById('station-cover');
+    const radioWidget = document.getElementById('radio-widget');
     const playBtn = document.getElementById('play-btn');
     const radioStatus = document.getElementById('radio-status');
 
@@ -912,8 +981,7 @@
       const s = stations[idx];
       document.querySelectorAll('.chip-btn[data-st]').forEach(b => b.classList.toggle('active', Number(b.dataset.st) === idx));
       document.getElementById('station-name').textContent = s.name;
-      coverEl.innerHTML = s.short.replace('\n', '<br>');
-      coverEl.style.background = s.bg;
+      radioWidget.style.backgroundImage = `url('${s.logo}'), ${s.fallbackBg}`;
     }
     applyStationUI(0);
 
@@ -921,7 +989,6 @@
       if (attempt >= urls.length) {
         radioStatus.textContent = 'Потік недоступний';
         playBtn.textContent = '▶';
-        coverEl.classList.remove('playing');
         isPlaying = false;
         return;
       }
@@ -934,7 +1001,6 @@
           isPlaying = true;
           playBtn.textContent = '⏸';
           radioStatus.textContent = 'В ефірі';
-          coverEl.classList.add('playing');
         }).catch(() => {
           playStream(urls, attempt + 1);
         });
@@ -960,11 +1026,10 @@
         isPlaying = false;
         playBtn.textContent = '▶';
         radioStatus.textContent = 'Пауза';
-        coverEl.classList.remove('playing');
       }
     }
 
-    // 6. КОМПАКТНИЙ ТАЙМЕР
+    // 6. ТАЙМЕР ІЗ ВЕЛИКИМ ЦИФЕРБЛАТОМ
     let timerSeconds = 300;
     let timerInterval = null;
     function renderTimer() {
