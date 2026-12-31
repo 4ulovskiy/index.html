@@ -18,6 +18,9 @@
       --text: #eef2f8;
       --muted: #8ea0b8;
       --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
     }
 
     * {
@@ -30,33 +33,93 @@
     html, body {
       min-height: 100%;
       width: 100%;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #132038 0%, #0b0f17 55%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       user-select: none;
+      overflow-x: hidden;
+    }
+
+    /* СНІГ НА ФОНІ */
+    #snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 12px;
+      animation: fall linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* НОВОРІЧНА ГІРЛЯНДА ЗВЕРХУ */
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 1000;
+      padding: 0 10px;
+    }
+
+    .bulb {
+      width: 8px;
+      height: 11px;
+      border-radius: 50%;
+      animation: glow 2.2s ease-in-out infinite alternate;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; animation-delay: 0.5s; }
+    .bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 1s; }
+    .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.5s; }
+
+    @keyframes glow {
+      from { opacity: 0.45; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1.08); }
     }
 
     /* ГОРИЗОНТАЛЬНИЙ РЕЖИМ (iPad Pro 9.7" та широкий екран) */
     .dashboard {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: 1fr 1.25fr;
-      grid-template-rows: auto 1fr 270px auto;
+      grid-template-rows: auto 1fr auto;
       gap: 14px;
       height: 100vh;
-      padding: 16px 18px;
+      padding: 22px 18px 14px;
       padding-left: max(18px, env(safe-area-inset-left));
       padding-right: max(18px, env(safe-area-inset-right));
       padding-bottom: max(14px, env(safe-area-inset-bottom));
     }
 
     .card {
-      background: var(--card);
+      background: rgba(19, 27, 41, 0.92);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      padding: 14px 18px;
+      padding: 15px 18px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      backdrop-filter: blur(8px);
     }
 
     .top-bar {
@@ -65,6 +128,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 22px;
+      border-color: rgba(56, 189, 248, 0.35);
     }
 
     .clock-block {
@@ -181,20 +245,19 @@
       font-weight: 600;
     }
 
-    .frame-wrap {
+    .map-frame-wrap {
       flex: 1;
-      min-height: 180px;
+      min-height: 240px;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid #1e293b;
       background: #0a0f18;
     }
 
-    .frame-wrap iframe {
+    .map-frame-wrap iframe {
       width: 100%;
       height: 100%;
       border: 0;
-      background: #0a0f18;
     }
 
     /* НОВИНИ З КАРТИНКАМИ */
@@ -256,17 +319,17 @@
 
     .news-thumb {
       width: 100%;
-      height: 88px;
+      height: 92px;
       object-fit: cover;
       background: #0f1726;
       display: block;
     }
 
     .news-body {
-      padding: 8px 10px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       flex: 1;
       justify-content: space-between;
     }
@@ -288,16 +351,72 @@
       justify-content: space-between;
     }
 
-    /* БЛОК СВІТЛА (ВБУДОВАНЕ ВІКНО YASNO) */
+    /* БЛОК СВІТЛА (РЕАЛЬНИЙ ЧАС ПО ЧЕРЗІ) */
     .power-card {
       grid-column: 1 / 3;
+      padding: 13px 18px 14px;
+    }
+
+    .power-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .power-status-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .live-status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .live-status-pill.off {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .live-status-pill.maybe {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .group-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select.group-select {
+      background: #1a2538;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
     }
 
     .btn-small {
       font-size: 12px;
       color: var(--accent);
       text-decoration: none;
-      padding: 5px 11px;
+      padding: 6px 11px;
       border-radius: 10px;
       border: 1px solid rgba(56, 189, 248, 0.35);
       background: rgba(56, 189, 248, 0.08);
@@ -305,11 +424,76 @@
       cursor: pointer;
     }
 
+    .timeline-hours {
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      gap: 4px;
+    }
+
+    .hour-cell {
+      height: 36px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .hour-cell.on {
+      background: rgba(34, 197, 94, 0.22);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .hour-cell.off {
+      background: rgba(239, 68, 68, 0.24);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .hour-cell.maybe {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .hour-cell.now {
+      outline: 2px solid #ffffff;
+      outline-offset: 1px;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legend-items {
+      display: flex;
+      gap: 14px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
     .footer-sign {
       grid-column: 1 / 3;
       text-align: center;
       font-size: 11px;
-      color: #52647f;
+      color: #6b7f9c;
       letter-spacing: 0.6px;
       margin-top: -6px;
     }
@@ -318,11 +502,11 @@
     @media (max-width: 820px) {
       .dashboard {
         grid-template-columns: 1fr;
-        grid-template-rows: auto auto auto 360px auto;
+        grid-template-rows: auto auto auto auto auto;
         height: auto;
         min-height: 100vh;
-        padding: 12px;
-        padding-top: max(14px, env(safe-area-inset-top));
+        padding: 20px 12px 24px;
+        padding-top: max(22px, env(safe-area-inset-top));
         padding-bottom: max(24px, env(safe-area-inset-bottom));
       }
 
@@ -354,22 +538,32 @@
         padding-top: 10px;
       }
 
-      .frame-wrap {
+      .map-frame-wrap {
         height: 280px;
       }
 
       .news-grid {
         grid-template-columns: 1fr;
-        max-height: 440px;
+        max-height: 460px;
       }
 
       .news-thumb {
         height: 140px;
       }
+
+      .timeline-hours {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 5px;
+      }
     }
   </style>
 </head>
 <body>
+  <!-- ГІРЛЯНДА -->
+  <div class="garland" id="garland"></div>
+  <!-- СНІГ -->
+  <div id="snow-container"></div>
+
   <div class="dashboard">
     <!-- ГОДИННИК + ПОГОДА -->
     <div class="card top-bar">
@@ -379,7 +573,7 @@
           <div class="date" id="date">Завантаження...</div>
           <div class="neon-sign">
             <span class="neon-dot"></span>
-            <span>Chulovskyi_Hub</span>
+            <span>🎄 Chulovskyi_Hub ✨</span>
           </div>
         </div>
       </div>
@@ -399,7 +593,7 @@
         <span class="card-title">Повітряні тривоги України</span>
         <span class="badge">LIVE · alerts.in.ua</span>
       </div>
-      <div class="frame-wrap">
+      <div class="map-frame-wrap">
         <iframe src="https://alerts.in.ua/" title="Мапа повітряних тривог" loading="lazy"></iframe>
       </div>
     </div>
@@ -419,24 +613,69 @@
       </div>
     </div>
 
-    <!-- ГРАФІК СВІТЛА (ВБУДОВАНЕ ВІКНО YASNO) -->
+    <!-- ГРАФІК СВІТЛА ПО ЧЕРЗІ (РЕАЛЬНИЙ ЧАС) -->
     <div class="card power-card">
-      <div class="card-header">
-        <span class="card-title">Графік відключень світла · Київ (YASNO)</span>
-        <div class="tabs">
-          <button class="btn-small" onclick="reloadYasno()">↻ Оновити</button>
-          <a class="btn-small" href="https://static.yasno.ua/kyiv/outages" target="_blank">Відкрити окремо ↗</a>
+      <div class="power-top">
+        <div class="power-status-group">
+          <span class="card-title">Графік світла · Київ</span>
+          <span class="live-status-pill" id="live-power-pill">Оновлення...</span>
+        </div>
+        <div class="group-controls">
+          <select class="group-select" id="group-select" onchange="onGroupChange()">
+            <option value="1.1">Черга 1.1</option>
+            <option value="1.2">Черга 1.2</option>
+            <option value="2.1">Черга 2.1</option>
+            <option value="2.2">Черга 2.2</option>
+            <option value="3.1">Черга 3.1</option>
+            <option value="3.2">Черга 3.2</option>
+            <option value="4.1">Черга 4.1</option>
+            <option value="4.2">Черга 4.2</option>
+            <option value="5.1">Черга 5.1</option>
+            <option value="5.2">Черга 5.2</option>
+            <option value="6.1">Черга 6.1</option>
+            <option value="6.2">Черга 6.2</option>
+          </select>
+          <button class="btn-small" onclick="fetchPowerSchedule()">↻ Оновити</button>
+          <a class="btn-small" href="https://static.yasno.ua/kyiv/outages" target="_blank">YASNO ↗</a>
         </div>
       </div>
-      <div class="frame-wrap">
-        <iframe id="yasno-frame" src="https://static.yasno.ua/kyiv/outages" title="Графік відключень YASNO" loading="lazy"></iframe>
+
+      <div class="timeline-hours" id="timeline"></div>
+
+      <div class="legend">
+        <div class="legend-items">
+          <span><span class="dot" style="background:#22c55e;"></span>Є світло</span>
+          <span><span class="dot" style="background:#ef4444;"></span>Немає</span>
+          <span><span class="dot" style="background:#f59e0b;"></span>Можливо</span>
+        </div>
+        <span id="power-sync-info">Синхронізація з графіком...</span>
       </div>
     </div>
 
-    <div class="footer-sign">Created by Chulovskyi_Hub · Kyiv</div>
+    <div class="footer-sign">❄️ З прийдешнім Новим Роком та Різдвом! · Chulovskyi_Hub · Kyiv</div>
   </div>
 
   <script>
+    // 0. СВЯТКОВА ГІРЛЯНДА І ЛЕГКИЙ СНІГ
+    const garland = document.getElementById('garland');
+    for (let i = 0; i < 24; i++) {
+      const b = document.createElement('div');
+      b.className = 'bulb';
+      garland.appendChild(b);
+    }
+
+    const snowContainer = document.getElementById('snow-container');
+    for (let i = 0; i < 22; i++) {
+      const f = document.createElement('div');
+      f.className = 'snowflake';
+      f.textContent = i % 2 === 0 ? '❄' : '•';
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.fontSize = (Math.random() * 8 + 8) + 'px';
+      f.style.animationDuration = (Math.random() * 8 + 7) + 's';
+      f.style.animationDelay = (Math.random() * 6) + 's';
+      snowContainer.appendChild(f);
+    }
+
     // 1. ГОДИННИК І ДАТА
     function updateClock() {
       const now = new Date();
@@ -531,11 +770,101 @@
     loadNews();
     setInterval(loadNews, 10 * 60 * 1000);
 
-    // 4. ОНОВЛЕННЯ ВІКНА YASNO
-    function reloadYasno() {
-      const frame = document.getElementById('yasno-frame');
-      frame.src = 'https://static.yasno.ua/kyiv/outages?t=' + Date.now();
+    // 4. ГРАФІК СВІТЛА В РЕАЛЬНОМУ ЧАСІ ПО ЧЕРЗІ
+    const groupSelect = document.getElementById('group-select');
+    const savedGroup = localStorage.getItem('chulovskyi_power_group') || '1.1';
+    groupSelect.value = savedGroup;
+
+    let powerState = Array(24).fill('on');
+    const stateCycle = ['on', 'off', 'maybe'];
+
+    function onGroupChange() {
+      localStorage.setItem('chulovskyi_power_group', groupSelect.value);
+      fetchPowerSchedule();
     }
+
+    function updateCurrentPill() {
+      const h = new Date().getHours();
+      const status = powerState[h];
+      const pill = document.getElementById('live-power-pill');
+      pill.className = 'live-status-pill';
+
+      if (status === 'off') {
+        pill.classList.add('off');
+        pill.textContent = `Черга ${groupSelect.value}: зараз немає світла`;
+      } else if (status === 'maybe') {
+        pill.classList.add('maybe');
+        pill.textContent = `Черга ${groupSelect.value}: можливе відключення`;
+      } else {
+        pill.textContent = `Черга ${groupSelect.value}: зараз є світло`;
+      }
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline');
+      const currentHour = new Date().getHours();
+      container.innerHTML = '';
+
+      for (let h = 0; h < 24; h++) {
+        const cell = document.createElement('div');
+        cell.className = `hour-cell ${powerState[h]} ${h === currentHour ? 'now' : ''}`;
+        cell.textContent = String(h).padStart(2, '0');
+        cell.title = `${h}:00 — натисни для ручної правки`;
+        cell.onclick = () => {
+          const next = stateCycle[(stateCycle.indexOf(powerState[h]) + 1) % stateCycle.length];
+          powerState[h] = next;
+          localStorage.setItem(`power_cache_${groupSelect.value}`, JSON.stringify(powerState));
+          renderTimeline();
+          updateCurrentPill();
+        };
+        container.appendChild(cell);
+      }
+      updateCurrentPill();
+    }
+
+    async function fetchPowerSchedule() {
+      const group = groupSelect.value;
+      const syncInfo = document.getElementById('power-sync-info');
+      syncInfo.textContent = `Завантаження графіка для черги ${group}...`;
+
+      const cached = localStorage.getItem(`power_cache_${group}`);
+      if (cached) {
+        try { powerState = JSON.parse(cached); } catch (e) {}
+      }
+
+      try {
+        const res = await fetch('https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/kyiv.json?t=' + Date.now());
+        if (!res.ok) throw new Error('Feed unavailable');
+        const data = await res.json();
+
+        const todayUnix = Object.keys(data.fact?.data || {})[0];
+        const groupKey = `GPV${group}`;
+        const hoursData = data.fact?.data?.[todayUnix]?.[groupKey];
+
+        if (!hoursData) throw new Error('Group not found');
+
+        const parsed = Array(24).fill('on');
+        for (let h = 1; h <= 24; h++) {
+          const val = hoursData[String(h)];
+          if (val === 'no' || val === 'first' || val === 'second') {
+            parsed[h - 1] = val === 'no' ? 'off' : 'maybe';
+          } else {
+            parsed[h - 1] = 'on';
+          }
+        }
+        powerState = parsed;
+        localStorage.setItem(`power_cache_${group}`, JSON.stringify(powerState));
+        const nowTime = new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+        syncInfo.textContent = `Автооновлено о ${nowTime} · Черга ${group}`;
+      } catch (e) {
+        syncInfo.textContent = `Немає відповіді від онлайн-графіка (можна тапати вручну або натиснути YASNO ↗)`;
+      }
+      renderTimeline();
+    }
+
+    fetchPowerSchedule();
+    setInterval(fetchPowerSchedule, 15 * 60 * 1000);
+    setInterval(renderTimeline, 60 * 1000);
   </script>
 </body>
 </html>
