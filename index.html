@@ -13,14 +13,11 @@
   <style>
     :root {
       --bg: #0b0f17;
-      --card: #131b29;
+      --card: rgba(19, 27, 41, 0.92);
       --card-border: #223047;
       --text: #eef2f8;
       --muted: #8ea0b8;
       --accent: #38bdf8;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
     }
 
     * {
@@ -59,12 +56,10 @@
     }
 
     @keyframes fall {
-      to {
-        transform: translateY(105vh) rotate(360deg);
-      }
+      to { transform: translateY(105vh) rotate(360deg); }
     }
 
-    /* НОВОРІЧНА ГІРЛЯНДА ЗВЕРХУ */
+    /* НОВОРІЧНА ГІРЛЯНДА */
     .garland {
       position: fixed;
       top: 0;
@@ -85,7 +80,6 @@
       border-radius: 50%;
       animation: glow 2.2s ease-in-out infinite alternate;
     }
-
     .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: 0s; }
     .bulb:nth-child(4n+2) { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; animation-delay: 0.5s; }
     .bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 1s; }
@@ -96,50 +90,51 @@
       to { opacity: 1; transform: scale(1.08); }
     }
 
-    /* ГОРИЗОНТАЛЬНИЙ РЕЖИМ (iPad Pro 9.7" та широкий екран) */
+    /* ОСНОВНА СІТКА */
     .dashboard {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      grid-template-rows: auto 1fr auto;
-      gap: 14px;
+      grid-template-columns: 0.95fr 1.35fr;
+      grid-template-rows: auto 1fr auto auto;
+      gap: 12px;
       height: 100vh;
-      padding: 22px 18px 14px;
-      padding-left: max(18px, env(safe-area-inset-left));
-      padding-right: max(18px, env(safe-area-inset-right));
-      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      padding: 20px 16px 12px;
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
     }
 
     .card {
-      background: rgba(19, 27, 41, 0.92);
+      background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      padding: 15px 18px;
+      padding: 13px 16px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
       backdrop-filter: blur(8px);
     }
 
+    /* ВЕРХНЯ ПАНЕЛЬ */
     .top-bar {
       grid-column: 1 / 3;
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 22px;
+      padding: 12px 20px;
       border-color: rgba(56, 189, 248, 0.35);
     }
 
     .clock-block {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     .time {
-      font-size: 52px;
+      font-size: 48px;
       font-weight: 700;
       letter-spacing: -1px;
       line-height: 1;
@@ -149,11 +144,11 @@
     .date-and-brand {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .date {
-      font-size: 17px;
+      font-size: 16px;
       color: var(--muted);
       text-transform: capitalize;
     }
@@ -163,21 +158,16 @@
       align-items: center;
       gap: 7px;
       align-self: flex-start;
-      padding: 4px 12px;
+      padding: 3px 11px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       color: #e0f2fe;
       background: rgba(56, 189, 248, 0.08);
       border: 1px solid rgba(56, 189, 248, 0.65);
-      box-shadow:
-        0 0 8px rgba(56, 189, 248, 0.55),
-        0 0 20px rgba(56, 189, 248, 0.25),
-        inset 0 0 8px rgba(56, 189, 248, 0.2);
-      text-shadow:
-        0 0 6px rgba(56, 189, 248, 0.9),
-        0 0 14px rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.55), 0 0 18px rgba(56, 189, 248, 0.25);
+      text-shadow: 0 0 6px rgba(56, 189, 248, 0.9);
     }
 
     .neon-dot {
@@ -185,7 +175,7 @@
       height: 7px;
       border-radius: 50%;
       background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8, 0 0 14px #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
       animation: neon-pulse 2.4s ease-in-out infinite;
     }
 
@@ -197,39 +187,39 @@
     .weather-block {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       text-align: right;
     }
 
     .weather-temp {
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 700;
       color: var(--accent);
       line-height: 1;
     }
 
     .weather-details {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--muted);
       line-height: 1.35;
     }
 
     .weather-details strong {
       color: var(--text);
-      font-weight: 600;
     }
 
+    /* МАПА ТРИВОГ */
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-shrink: 0;
       gap: 8px;
     }
 
     .card-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
@@ -238,7 +228,7 @@
 
     .badge {
       font-size: 11px;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.14);
       color: var(--accent);
@@ -247,7 +237,7 @@
 
     .map-frame-wrap {
       flex: 1;
-      min-height: 240px;
+      min-height: 200px;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid #1e293b;
@@ -260,178 +250,243 @@
       border: 0;
     }
 
-    /* НОВИНИ З КАРТИНКАМИ */
-    .tabs {
-      display: flex;
-      gap: 6px;
+    /* БЕНТО-СІТКА ВІДЖЕТІВ ЗАМІСТЬ НОВИН */
+    .bento-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 0.9fr 1fr 1.05fr;
+      gap: 10px;
+      height: 100%;
+      overflow: hidden;
     }
 
-    .tab-btn {
-      background: #1a2538;
-      color: var(--muted);
-      border: 1px solid var(--card-border);
-      padding: 5px 11px;
-      border-radius: 10px;
+    .mini-widget {
+      border-radius: 16px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid;
+      overflow: hidden;
+    }
+
+    .mini-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.85;
+    }
+
+    /* 1. ПОВІТРЯ (Смарагдовий) */
+    .w-air {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), rgba(15, 23, 38, 0.92));
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #d1fae5;
+    }
+    .aqi-val {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1;
+      color: #34d399;
+    }
+    .aqi-sub {
       font-size: 12px;
+      color: #a7f3d0;
+    }
+
+    /* 2. СВЯТА (Золотий/бурштиновий) */
+    .w-holiday {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.2), rgba(15, 23, 38, 0.92));
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fef3c7;
+    }
+    .hol-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fcd34d;
+      line-height: 1.2;
+    }
+    .hol-days {
+      font-size: 12px;
+      color: #fde68a;
+    }
+
+    /* 3. ДЖАЗ РАДІО (Фіолетовий) */
+    .w-radio {
+      grid-column: 1 / 2;
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.22), rgba(15, 23, 38, 0.94));
+      border-color: rgba(139, 92, 246, 0.5);
+      color: #ede9fe;
+    }
+    .radio-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0;
+    }
+    .play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 0;
+      background: #8b5cf6;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
+    }
+    .station-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ddd6fe;
+    }
+    .station-sub {
+      font-size: 11px;
+      color: #c4b5fd;
+    }
+    .mini-btns {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .chip-btn {
+      font-size: 11px;
       font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
       cursor: pointer;
     }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #07111e;
-      border-color: var(--accent);
+    .chip-btn.active {
+      background: #8b5cf6;
+      border-color: #a78bfa;
     }
 
-    .news-grid {
-      flex: 1;
-      overflow-y: auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      padding-right: 4px;
-      align-content: start;
+    /* 4. ТАЙМЕР (Блакитний) */
+    .w-timer {
+      grid-column: 2 / 3;
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.22), rgba(15, 23, 38, 0.94));
+      border-color: rgba(14, 165, 233, 0.5);
+      color: #e0f2fe;
     }
-
-    .news-grid::-webkit-scrollbar {
-      width: 4px;
+    .timer-display {
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #38bdf8;
+      line-height: 1.1;
     }
-    .news-grid::-webkit-scrollbar-thumb {
-      background: #2c3e58;
-      border-radius: 4px;
-    }
-
-    .news-card {
-      background: #182234;
-      border: 1px solid #223047;
-      border-radius: 13px;
-      overflow: hidden;
-      text-decoration: none;
-      color: var(--text);
+    .timer-row {
       display: flex;
-      flex-direction: column;
-      transition: transform 0.12s;
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
-    .news-card:active {
-      transform: scale(0.98);
+    /* 5. РЕЦЕПТ (Кораловий/Помаранчевий — на всю ширину) */
+    .w-recipe {
+      grid-column: 1 / 3;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(225, 29, 72, 0.14), rgba(15, 23, 38, 0.95));
+      border-color: rgba(249, 115, 22, 0.5);
+      color: #ffedd5;
     }
-
-    .news-thumb {
-      width: 100%;
-      height: 92px;
-      object-fit: cover;
-      background: #0f1726;
-      display: block;
-    }
-
-    .news-body {
-      padding: 9px 10px;
+    .recipe-head {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
+      align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
-
-    .news-title {
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.3;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .recipe-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fdba74;
     }
-
-    .news-meta {
+    .recipe-text {
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: #fed7aa;
+    }
+    .recipe-meta {
       font-size: 11px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
+      color: #fdba74;
+      opacity: 0.9;
     }
 
-    /* БЛОК СВІТЛА (РЕАЛЬНИЙ ЧАС ПО ЧЕРЗІ) */
+    /* БЛОК СВІТЛА */
     .power-card {
       grid-column: 1 / 3;
-      padding: 13px 18px 14px;
+      padding: 12px 16px;
     }
-
     .power-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
-
     .power-status-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-
     .live-status-pill {
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(34, 197, 94, 0.16);
       color: #86efac;
       border: 1px solid rgba(34, 197, 94, 0.4);
     }
-
     .live-status-pill.off {
       background: rgba(239, 68, 68, 0.18);
       color: #fca5a5;
       border-color: rgba(239, 68, 68, 0.45);
     }
-
     .live-status-pill.maybe {
       background: rgba(245, 158, 11, 0.18);
       color: #fcd34d;
       border-color: rgba(245, 158, 11, 0.45);
     }
-
     .group-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
-
     select.group-select {
       background: #1a2538;
       color: var(--text);
       border: 1px solid var(--card-border);
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
       outline: none;
     }
-
     .btn-small {
       font-size: 12px;
       color: var(--accent);
       text-decoration: none;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 10px;
       border: 1px solid rgba(56, 189, 248, 0.35);
       background: rgba(56, 189, 248, 0.08);
       font-weight: 600;
       cursor: pointer;
     }
-
     .timeline-hours {
       display: grid;
       grid-template-columns: repeat(24, 1fr);
       gap: 4px;
     }
-
     .hour-cell {
-      height: 36px;
+      height: 32px;
       border-radius: 7px;
       display: flex;
       align-items: center;
@@ -441,53 +496,22 @@
       font-variant-numeric: tabular-nums;
       cursor: pointer;
     }
-
-    .hour-cell.on {
-      background: rgba(34, 197, 94, 0.22);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-
-    .hour-cell.off {
-      background: rgba(239, 68, 68, 0.24);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.45);
-    }
-
-    .hour-cell.maybe {
-      background: rgba(245, 158, 11, 0.2);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .hour-cell.now {
-      outline: 2px solid #ffffff;
-      outline-offset: 1px;
-    }
-
+    .hour-cell.on { background: rgba(34, 197, 94, 0.22); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .hour-cell.off { background: rgba(239, 68, 68, 0.24); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .hour-cell.maybe { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .hour-cell.now { outline: 2px solid #ffffff; outline-offset: 1px; }
     .legend {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 11px;
       color: var(--muted);
       flex-wrap: wrap;
       gap: 8px;
     }
-
-    .legend-items {
-      display: flex;
-      gap: 14px;
-    }
-
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-right: 5px;
-    }
+    .legend-items { display: flex; gap: 12px; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
 
     .footer-sign {
       grid-column: 1 / 3;
@@ -499,69 +523,27 @@
     }
 
     /* АДАПТАЦІЯ ПІД ВЕРТИКАЛЬНИЙ iPHONE */
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
       .dashboard {
         grid-template-columns: 1fr;
         grid-template-rows: auto auto auto auto auto;
         height: auto;
         min-height: 100vh;
         padding: 20px 12px 24px;
-        padding-top: max(22px, env(safe-area-inset-top));
-        padding-bottom: max(24px, env(safe-area-inset-bottom));
       }
-
-      .top-bar, .power-card, .footer-sign {
-        grid-column: 1 / 2;
-      }
-
-      .top-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
-
-      .clock-block {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-
-      .time {
-        font-size: 42px;
-      }
-
-      .weather-block {
-        width: 100%;
-        justify-content: space-between;
-        text-align: left;
-        border-top: 1px solid var(--card-border);
-        padding-top: 10px;
-      }
-
-      .map-frame-wrap {
-        height: 280px;
-      }
-
-      .news-grid {
-        grid-template-columns: 1fr;
-        max-height: 460px;
-      }
-
-      .news-thumb {
-        height: 140px;
-      }
-
-      .timeline-hours {
-        grid-template-columns: repeat(8, 1fr);
-        gap: 5px;
-      }
+      .top-bar, .power-card, .footer-sign { grid-column: 1 / 2; }
+      .top-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .clock-block { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .time { font-size: 40px; }
+      .weather-block { width: 100%; justify-content: space-between; text-align: left; border-top: 1px solid var(--card-border); padding-top: 8px; }
+      .map-frame-wrap { height: 260px; }
+      .bento-wrap { grid-template-rows: auto auto auto; }
+      .timeline-hours { grid-template-columns: repeat(8, 1fr); gap: 5px; }
     }
   </style>
 </head>
 <body>
-  <!-- ГІРЛЯНДА -->
   <div class="garland" id="garland"></div>
-  <!-- СНІГ -->
   <div id="snow-container"></div>
 
   <div class="dashboard">
@@ -598,22 +580,71 @@
       </div>
     </div>
 
-    <!-- НОВИНИ З КАРТИНКАМИ -->
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">Новини</span>
-        <div class="tabs">
-          <button class="tab-btn active" data-feed="ua" onclick="switchNews('ua')">Україна</button>
-          <button class="tab-btn" data-feed="world" onclick="switchNews('world')">Світ</button>
-          <button class="tab-btn" onclick="loadNews()">↻</button>
+    <!-- БЕНТО-СІТКА ВІДЖЕТІВ -->
+    <div class="bento-wrap">
+      <!-- 1. СТАН ПОВІТРЯ В КИЄВІ -->
+      <div class="mini-widget w-air">
+        <span class="mini-label">🌿 Повітря · Київ</span>
+        <div>
+          <div class="aqi-val" id="aqi-val">--</div>
+          <div class="aqi-sub" id="aqi-desc">Завантаження...</div>
+        </div>
+        <div class="aqi-sub" id="pm25">PM2.5: --</div>
+      </div>
+
+      <!-- 2. НАЙБЛИЖЧІ СВЯТА -->
+      <div class="mini-widget w-holiday">
+        <span class="mini-label">🎉 Найближче свято</span>
+        <div class="hol-name" id="hol-name">--</div>
+        <div class="hol-days" id="hol-days">--</div>
+      </div>
+
+      <!-- 3. ДЖАЗ РАДІО ПЛЕЄР -->
+      <div class="mini-widget w-radio">
+        <span class="mini-label">🎷 Jazz Radio</span>
+        <div class="radio-row">
+          <button class="play-btn" id="play-btn" onclick="toggleRadio()">▶</button>
+          <div>
+            <div class="station-name" id="station-name">Groove Jazz</div>
+            <div class="station-sub" id="radio-status">Пауза</div>
+          </div>
+        </div>
+        <div class="mini-btns">
+          <button class="chip-btn active" data-st="0" onclick="selectStation(0)">Groove</button>
+          <button class="chip-btn" data-st="1" onclick="selectStation(1)">Smooth</button>
+          <button class="chip-btn" data-st="2" onclick="selectStation(2)">Lush</button>
+        </div>
+        <audio id="radio-audio" preload="none"></audio>
+      </div>
+
+      <!-- 4. ТАЙМЕР -->
+      <div class="mini-widget w-timer">
+        <span class="mini-label">⏱ Таймер</span>
+        <div class="timer-display" id="timer-display">05:00</div>
+        <div class="timer-row">
+          <button class="chip-btn" onclick="setTimer(5)">5м</button>
+          <button class="chip-btn" onclick="setTimer(15)">15м</button>
+          <button class="chip-btn" onclick="setTimer(25)">25м</button>
+        </div>
+        <div class="timer-row">
+          <button class="chip-btn" id="timer-start-btn" onclick="toggleTimer()">Старт</button>
+          <button class="chip-btn" onclick="resetTimer()">Скинути</button>
         </div>
       </div>
-      <div class="news-grid" id="news-grid">
-        <div style="color:#8ea0b8; font-size:13px;">Завантаження новин...</div>
+
+      <!-- 5. РЕЦЕПТИ СТРАВ -->
+      <div class="mini-widget w-recipe">
+        <div class="recipe-head">
+          <span class="mini-label">🍳 Ідея на кухню</span>
+          <button class="chip-btn" onclick="nextRecipe()">Інший ↻</button>
+        </div>
+        <div class="recipe-title" id="recipe-title">--</div>
+        <div class="recipe-text" id="recipe-text">--</div>
+        <div class="recipe-meta" id="recipe-meta">--</div>
       </div>
     </div>
 
-    <!-- ГРАФІК СВІТЛА ПО ЧЕРЗІ (РЕАЛЬНИЙ ЧАС) -->
+    <!-- ГРАФІК СВІТЛА ПО ЧЕРЗІ -->
     <div class="card power-card">
       <div class="power-top">
         <div class="power-status-group">
@@ -639,9 +670,7 @@
           <a class="btn-small" href="https://static.yasno.ua/kyiv/outages" target="_blank">YASNO ↗</a>
         </div>
       </div>
-
       <div class="timeline-hours" id="timeline"></div>
-
       <div class="legend">
         <div class="legend-items">
           <span><span class="dot" style="background:#22c55e;"></span>Є світло</span>
@@ -656,16 +685,15 @@
   </div>
 
   <script>
-    // 0. СВЯТКОВА ГІРЛЯНДА І ЛЕГКИЙ СНІГ
+    // 0. ГІРЛЯНДА І СНІГ
     const garland = document.getElementById('garland');
     for (let i = 0; i < 24; i++) {
       const b = document.createElement('div');
       b.className = 'bulb';
       garland.appendChild(b);
     }
-
     const snowContainer = document.getElementById('snow-container');
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 20; i++) {
       const f = document.createElement('div');
       f.className = 'snowflake';
       f.textContent = i % 2 === 0 ? '❄' : '•';
@@ -697,7 +725,6 @@
       71: 'Невеликий сніг', 73: 'Сніг', 75: 'Сильний сніг', 77: 'Снігопад',
       80: 'Злива', 81: 'Сильна злива', 95: 'Гроза'
     };
-
     async function loadWeather() {
       try {
         const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=50.45&longitude=30.52&current=temperature_2m,weather_code,wind_speed_10m&timezone=Europe%2FKyiv');
@@ -713,64 +740,162 @@
     loadWeather();
     setInterval(loadWeather, 15 * 60 * 1000);
 
-    // 3. НОВИНИ З КАРТИНКАМИ (BBC Україна / BBC World)
-    let currentFeed = 'ua';
-    const feeds = {
-      ua: 'https://feeds.bbci.co.uk/ukrainian/rss.xml',
-      world: 'https://feeds.bbci.co.uk/news/world/rss.xml'
-    };
-
-    const fallbackImg = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="400" height="200" fill="#0f1726"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="18" font-weight="bold">Chulovskyi_Hub</text></svg>`
-    );
-
-    function switchNews(type) {
-      currentFeed = type;
-      document.querySelectorAll('.tab-btn[data-feed]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.feed === type);
-      });
-      loadNews();
-    }
-
-    async function loadNews() {
-      const grid = document.getElementById('news-grid');
-      grid.innerHTML = '<div style="color:#8ea0b8; font-size:13px;">Оновлення новин...</div>';
+    // 3. СТАН ПОВІТРЯ В КИЄВІ (Open-Meteo Air Quality)
+    async function loadAirQuality() {
       try {
-        const url = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feeds[currentFeed])}`;
-        const res = await fetch(url);
+        const res = await fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=50.45&longitude=30.52&current=european_aqi,pm2_5');
         const data = await res.json();
-        if (!data.items || !data.items.length) throw new Error('Empty');
-
-        grid.innerHTML = data.items.slice(0, 6).map(item => {
-          const time = new Date(item.pubDate).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
-          let img = item.thumbnail || (item.enclosure && item.enclosure.link) || '';
-          if (!img && item.description) {
-            const match = item.description.match(/<img[^>]+src="([^"]+)"/i);
-            if (match) img = match[1];
-          }
-          if (!img) img = fallbackImg;
-
-          return `
-            <a class="news-card" href="${item.link}" target="_blank">
-              <img class="news-thumb" src="${img}" alt="" loading="lazy" onerror="this.src='${fallbackImg}'" />
-              <div class="news-body">
-                <div class="news-title">${item.title}</div>
-                <div class="news-meta">
-                  <span>${currentFeed === 'ua' ? 'BBC Україна' : 'BBC World'}</span>
-                  <span>${time}</span>
-                </div>
-              </div>
-            </a>
-          `;
-        }).join('');
+        const aqi = Math.round(data.current.european_aqi);
+        const pm25 = data.current.pm2_5.toFixed(1);
+        document.getElementById('aqi-val').textContent = `AQI ${aqi}`;
+        document.getElementById('pm25').textContent = `PM2.5: ${pm25} µg/m³`;
+        let desc = 'Добре повітря';
+        if (aqi > 20) desc = 'Нормальне';
+        if (aqi > 40) desc = 'Помірне';
+        if (aqi > 60) desc = 'Погане';
+        if (aqi > 80) desc = 'Дуже погане';
+        document.getElementById('aqi-desc').textContent = desc;
       } catch (e) {
-        grid.innerHTML = '<div style="color:#fca5a5; font-size:13px;">Не вдалося завантажити новини. Натисни ↻.</div>';
+        document.getElementById('aqi-desc').textContent = 'Немає даних';
       }
     }
-    loadNews();
-    setInterval(loadNews, 10 * 60 * 1000);
+    loadAirQuality();
+    setInterval(loadAirQuality, 15 * 60 * 1000);
 
-    // 4. ГРАФІК СВІТЛА В РЕАЛЬНОМУ ЧАСІ ПО ЧЕРЗІ
+    // 4. НАЙБЛИЖЧІ СВЯТА
+    const holidays = [
+      { m: 1, d: 1, name: 'Новий рік 🎄' },
+      { m: 1, d: 6, name: 'Водохреща' },
+      { m: 1, d: 22, name: 'День Соборності' },
+      { m: 2, d: 14, name: 'День закоханих ❤️' },
+      { m: 3, d: 8, name: 'Міжнародний жіночий день' },
+      { m: 5, d: 1, name: 'День праці' },
+      { m: 5, d: 8, name: 'День пам’яті' },
+      { m: 6, d: 28, name: 'День Конституції' },
+      { m: 7, d: 15, name: 'День Української Державності' },
+      { m: 8, d: 24, name: 'День Незалежності 🇺🇦' },
+      { m: 10, d: 1, name: 'День захисників' },
+      { m: 12, d: 6, name: 'День Святого Миколая' },
+      { m: 12, d: 25, name: 'Різдво Христове ✨' }
+    ];
+    function updateHoliday() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let next = null;
+      let minDiff = Infinity;
+      holidays.forEach(h => {
+        let dt = new Date(now.getFullYear(), h.m - 1, h.d);
+        if (dt < today) dt = new Date(now.getFullYear() + 1, h.m - 1, h.d);
+        const diff = Math.round((dt - today) / 86400000);
+        if (diff < minDiff) {
+          minDiff = diff;
+          next = { ...h, date: dt, diff };
+        }
+      });
+      document.getElementById('hol-name').textContent = next.name;
+      const dateStr = next.date.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
+      document.getElementById('hol-days').textContent = next.diff === 0 ? `Сьогодні! (${dateStr})` : `Через ${next.diff} дн. · ${dateStr}`;
+    }
+    updateHoliday();
+
+    // 5. ДЖАЗ РАДІО (SomaFM — надійні безкоштовні потоки)
+    const stations = [
+      { name: 'Groove Jazz', url: 'https://ice1.somafm.com/groovesalad-128-mp3' },
+      { name: 'Smooth Jazz', url: 'https://ice1.somafm.com/secretagent-128-mp3' },
+      { name: 'Lush Chill', url: 'https://ice1.somafm.com/lush-128-mp3' }
+    ];
+    let currentStation = 0;
+    let isPlaying = false;
+    const audio = document.getElementById('radio-audio');
+
+    function selectStation(idx) {
+      currentStation = idx;
+      document.querySelectorAll('.chip-btn[data-st]').forEach(b => b.classList.toggle('active', Number(b.dataset.st) === idx));
+      document.getElementById('station-name').textContent = stations[idx].name;
+      audio.src = stations[idx].url;
+      if (isPlaying) audio.play().catch(() => {});
+    }
+    function toggleRadio() {
+      const btn = document.getElementById('play-btn');
+      const st = document.getElementById('radio-status');
+      if (!isPlaying) {
+        if (!audio.src) audio.src = stations[currentStation].url;
+        audio.play().then(() => {
+          isPlaying = true;
+          btn.textContent = '⏸';
+          st.textContent = 'Грає...';
+        }).catch(() => {
+          st.textContent = 'Натисни ще раз';
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        btn.textContent = '▶';
+        st.textContent = 'Пауза';
+      }
+    }
+
+    // 6. ТАЙМЕР
+    let timerSeconds = 300;
+    let timerInterval = null;
+    function renderTimer() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+    function setTimer(mins) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('timer-start-btn').textContent = 'Старт';
+      timerSeconds = mins * 60;
+      renderTimer();
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('timer-start-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Старт';
+      } else {
+        btn.textContent = 'Пауза';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Старт';
+            document.getElementById('timer-display').textContent = 'ГОТОВО!';
+          }
+        }, 1000);
+      }
+    }
+    function resetTimer() {
+      setTimer(5);
+    }
+
+    // 7. РЕЦЕПТИ СТРАВ
+    const recipes = [
+      { title: 'Паста Карбонара', text: 'Спагеті, бекон, жовтки, пармезан, чорний перець. Обсмаж бекон, змішай гарячу пасту з жовтками та сиром.', meta: '⏱ 15 хв · Італійська' },
+      { title: 'Сирники з медом', text: 'Кисломолочний сир, 1 яйце, 2 ст.л. борошна, дрібка солі та ваніль. Смаж по 3 хв з кожного боку до золотистості.', meta: '⏱ 20 хв · Сніданок' },
+      { title: 'Запечений лосось із лимоном', text: 'Філе лосося, оливкова олія, часник, сік лимона, розмарин. Запікай при 190°C близько 18 хвилин.', meta: '⏱ 25 хв · Вечеря' },
+      { title: 'Шакшука на сковороді', text: 'Томати у власному соку, болгарський перець, цибуля, часник, зіра, яйця зверху та свіжа зелень.', meta: '⏱ 20 хв · Сніданок' },
+      { title: 'Крем-суп із гарбуза', text: 'Запечений гарбуз, морква, цибуля, вершки та імбир. Перебий блендером і подавай із гарбузовим насінням.', meta: '⏱ 30 хв · Тепле' },
+      { title: 'Тости з авокадо та яйцем', text: 'Підсмажений хліб, розім’яте авокадо з лимоном, сіль, перець і яйце пашот або яєчня зверху.', meta: '⏱ 10 хв · Швидко' }
+    ];
+    let recipeIdx = 0;
+    function nextRecipe() {
+      recipeIdx = (recipeIdx + 1) % recipes.length;
+      const r = recipes[recipeIdx];
+      document.getElementById('recipe-title').textContent = r.title;
+      document.getElementById('recipe-text').textContent = r.text;
+      document.getElementById('recipe-meta').textContent = r.meta;
+    }
+    recipeIdx = Math.floor(Math.random() * recipes.length);
+    nextRecipe();
+
+    // 8. ГРАФІК СВІТЛА ПО ЧЕРЗІ
     const groupSelect = document.getElementById('group-select');
     const savedGroup = localStorage.getItem('chulovskyi_power_group') || '1.1';
     groupSelect.value = savedGroup;
@@ -782,13 +907,11 @@
       localStorage.setItem('chulovskyi_power_group', groupSelect.value);
       fetchPowerSchedule();
     }
-
     function updateCurrentPill() {
       const h = new Date().getHours();
       const status = powerState[h];
       const pill = document.getElementById('live-power-pill');
       pill.className = 'live-status-pill';
-
       if (status === 'off') {
         pill.classList.add('off');
         pill.textContent = `Черга ${groupSelect.value}: зараз немає світла`;
@@ -799,17 +922,14 @@
         pill.textContent = `Черга ${groupSelect.value}: зараз є світло`;
       }
     }
-
     function renderTimeline() {
       const container = document.getElementById('timeline');
       const currentHour = new Date().getHours();
       container.innerHTML = '';
-
       for (let h = 0; h < 24; h++) {
         const cell = document.createElement('div');
         cell.className = `hour-cell ${powerState[h]} ${h === currentHour ? 'now' : ''}`;
         cell.textContent = String(h).padStart(2, '0');
-        cell.title = `${h}:00 — натисни для ручної правки`;
         cell.onclick = () => {
           const next = stateCycle[(stateCycle.indexOf(powerState[h]) + 1) % stateCycle.length];
           powerState[h] = next;
@@ -821,36 +941,24 @@
       }
       updateCurrentPill();
     }
-
     async function fetchPowerSchedule() {
       const group = groupSelect.value;
       const syncInfo = document.getElementById('power-sync-info');
       syncInfo.textContent = `Завантаження графіка для черги ${group}...`;
-
       const cached = localStorage.getItem(`power_cache_${group}`);
-      if (cached) {
-        try { powerState = JSON.parse(cached); } catch (e) {}
-      }
-
+      if (cached) { try { powerState = JSON.parse(cached); } catch (e) {} }
       try {
         const res = await fetch('https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/kyiv.json?t=' + Date.now());
         if (!res.ok) throw new Error('Feed unavailable');
         const data = await res.json();
-
         const todayUnix = Object.keys(data.fact?.data || {})[0];
         const groupKey = `GPV${group}`;
         const hoursData = data.fact?.data?.[todayUnix]?.[groupKey];
-
         if (!hoursData) throw new Error('Group not found');
-
         const parsed = Array(24).fill('on');
         for (let h = 1; h <= 24; h++) {
           const val = hoursData[String(h)];
-          if (val === 'no' || val === 'first' || val === 'second') {
-            parsed[h - 1] = val === 'no' ? 'off' : 'maybe';
-          } else {
-            parsed[h - 1] = 'on';
-          }
+          if (val === 'no' || val === 'first' || val === 'second') parsed[h - 1] = val === 'no' ? 'off' : 'maybe';
         }
         powerState = parsed;
         localStorage.setItem(`power_cache_${group}`, JSON.stringify(powerState));
@@ -861,7 +969,6 @@
       }
       renderTimeline();
     }
-
     fetchPowerSchedule();
     setInterval(fetchPowerSchedule, 15 * 60 * 1000);
     setInterval(renderTimeline, 60 * 1000);
